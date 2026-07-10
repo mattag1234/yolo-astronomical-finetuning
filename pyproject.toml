@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "galaxy-detection"
+version = "0.1.0"
+description = "Fine-tuning YOLOv8 to detect galaxies in astronomical imagery (Galaxy Zoo)."
+readme = "README.md"
+requires-python = ">=3.9"
+# Direct (top-level) dependencies only. Transitive deps are resolved by pip.
+# This is the curated source of truth; requirements.txt can be regenerated
+# from a working environment for reproducibility.
+dependencies = [
+    "ultralytics",
+    "kaggle",
+    "pandas",
+    "numpy",
+    "opencv-python",
+    "pyyaml",
+    "tqdm",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]

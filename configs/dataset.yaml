@@ -1,0 +1,31 @@
+# Galaxy Zoo dataset configuration.
+#
+# This file serves two roles:
+#   1. `download:` drives scripts/download_data.py (Kaggle acquisition).
+#   2. Later, the YOLO-format keys (path/train/val/names) will live here too so
+#      Ultralytics can consume this same file at training time. Ultralytics
+#      ignores keys it doesn't recognise, so the `download:` block is harmless.
+
+download:
+  # Kaggle *competition* slug (not a dataset slug).
+  competition: "galaxy-zoo-the-galaxy-challenge"
+
+  # Where raw archives are downloaded and extracted (relative to repo root).
+  raw_dir: "data/raw"
+
+  # Only the files we actually need. Each entry maps the Kaggle archive name to
+  # the path it extracts to (used for the idempotency check: if `extracted`
+  # already exists, we skip download + unzip entirely).
+  files:
+    - archive: "images_training_rev1.zip"
+      extracted: "images_training_rev1"          # directory of ~61,578 JPGs
+    - archive: "training_solutions_rev1.zip"
+      extracted: "training_solutions_rev1.csv"    # morphology probability labels
+
+# --- YOLO training keys (to be filled in after the train/val/test split) ---
+# path: data/processed
+# train: images/train
+# val: images/val
+# test: images/test
+# names:
+#   0: galaxy
